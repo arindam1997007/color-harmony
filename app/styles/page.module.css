@@ -1,0 +1,136 @@
+.appShell {
+  min-height: 100vh;
+  max-width: 1440px;
+  margin: auto;
+  padding: 0 4.5vw;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: 140px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.brand {
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+}
+
+.brand span {
+  color: #e74d38;
+  font-size: 18px;
+  vertical-align: -2px;
+  margin-right: 5px;
+}
+
+.topbar p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 48px;
+  padding: 8.5vh 0 6.5vh;
+}
+
+.eyebrow {
+  margin: 0 0 13px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(45px, 6vw, 84px);
+  line-height: 0.92;
+  letter-spacing: -0.07em;
+  font-weight: 500;
+}
+
+.hero h1 em {
+  color: #dc5139;
+  font-weight: 400;
+}
+
+.intro {
+  max-width: 310px;
+  margin: 0 1.5vw 7px 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(330px, 0.8fr);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 3em;
+}
+
+.errorMessage {
+  align-self: center;
+  color: #ae3328;
+  font-size: 13px;
+  margin: 18px 0 0;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 0 24px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 760px) {
+  .appShell {
+    padding: 0 20px;
+  }
+
+  .topbar {
+    height: 68px;
+  }
+
+  .topbar p {
+    display: none;
+  }
+
+  .hero {
+    padding: 54px 0 40px;
+    display: block;
+  }
+
+  .hero h1 {
+    font-size: clamp(45px, 14vw, 68px);
+  }
+
+  .intro {
+    margin: 25px 0 0;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    font-size: 8px;
+    gap: 18px;
+  }
+}

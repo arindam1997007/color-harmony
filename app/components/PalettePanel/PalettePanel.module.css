@@ -1,0 +1,40 @@
+.panel {
+  background: #f9f7f1;
+  padding: 29px 30px 22px;
+  border-left: 1px solid var(--ink);
+}
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+}
+.heading p {
+  margin: 0 0 13px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+.heading h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+.count {
+  background: var(--acid);
+  border-radius: 50%;
+  min-width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+@media (max-width: 760px) {
+  .panel {
+    border-left: 0;
+    border-top: 1px solid var(--ink);
+  }
+}

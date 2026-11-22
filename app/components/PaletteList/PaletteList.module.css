@@ -1,0 +1,64 @@
+.list {
+  border-top: 1px solid var(--line);
+
+  .proportion {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    display: inline-block;
+  }
+}
+.row {
+  min-height: 57px;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 31px 1fr 30px auto;
+  align-items: center;
+  gap: 11px;
+}
+.swatch {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+.row strong,
+.row div span {
+  display: block;
+}
+.row strong {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+.row div span,
+.number {
+  margin-top: 3px;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.number {
+  margin: 0;
+}
+.placeholder .swatch {
+  background: #e2e0da;
+}
+.placeholder strong {
+  color: #aaa8a1;
+}
+.deleteButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.deleteButton:hover {
+  color: var(--ink);
+}
+.deleteButton svg {
+  width: 18px;
+  height: 18px;
+}

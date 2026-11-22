@@ -1,0 +1,61 @@
+.root {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  justify-content: flex-end;
+}
+.label {
+  font-size: 13px;
+  color: var(--muted);
+}
+.input {
+  display: none;
+}
+.input:focus-visible + .switch {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.switch {
+  outline: 0;
+  display: block;
+  width: 3em;
+  height: 1.5em;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  background: #fbfbfb;
+  border-radius: 1em;
+  padding: 2px;
+  transition: all 0.4s ease;
+  border: 1px solid hsl(0, 11%, 86%);
+}
+.switch::after {
+  position: relative;
+  display: block;
+  content: "";
+  width: 50%;
+  height: 100%;
+  left: 0;
+  border-radius: 2em;
+  background: hsl(10, 40%, 80%);
+  transition:
+    left 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    padding 0.3s ease,
+    margin 0.3s ease;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.1),
+    2px 2px 0 rgba(0, 0, 0, 0.08);
+}
+.input:checked + .switch {
+  background: hsl(8.83deg 69.96% 54.31%);
+}
+.input:checked + .switch::after {
+  left: 50%;
+  background: hsl(0, 0%, 96%);
+}
+.switch:active::after {
+  padding-right: 0.8em;
+}
+.input:checked + .switch:active::after {
+  margin-left: -0.8em;
+}

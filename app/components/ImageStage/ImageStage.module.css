@@ -1,0 +1,177 @@
+.stage {
+  position: relative;
+  background: #dbd8cf;
+  padding: 2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition:
+    background 0.2s,
+    outline 0.2s;
+}
+.isDragging {
+  background: #e7f5ae;
+  outline: 4px solid var(--ink);
+  outline-offset: -4px;
+}
+.preview {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  max-height: 100%;
+  line-height: 0;
+}
+.preview .image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.colorDot {
+  position: absolute;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(0, 0, 0, 0.18);
+  display: grid;
+  place-items: center;
+}
+.colorDot span {
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+.uploadPanel {
+  cursor: pointer;
+  border: 1px dashed #8c8980;
+  background: rgba(255, 255, 255, 0.25);
+  min-height: 250px;
+  width: min(73%, 430px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--ink);
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.uploadPanel:hover {
+  background: rgba(255, 255, 255, 0.55);
+  transform: translateY(-3px);
+}
+.uploadPanel strong {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+}
+.uploadPanel > span:not(.uploadIcon) {
+  font-size: 13px;
+  color: var(--muted);
+}
+.uploadPanel small {
+  margin-top: 13px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+.uploadIcon {
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  height: 38px;
+  width: 38px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+.replaceButton {
+  position: absolute;
+  top: 17px;
+  left: 17px;
+  cursor: pointer;
+  padding: 10px 13px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 10px;
+  font-weight: bold;
+}
+.loadingOverlay {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 11px;
+  padding: 28px;
+  color: #fff;
+  background: rgba(32, 33, 30, 0.5);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  backdrop-filter: blur(2px);
+}
+.loadingTrack {
+  width: min(260px, 62vw);
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+}
+.loadingTrack span {
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--acid);
+  animation: loadingSlide 1.15s ease-in-out infinite;
+}
+@keyframes loadingSlide {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(270%);
+  }
+}
+.caption {
+  position: absolute;
+  left: 17px;
+  bottom: 14px;
+  max-width: calc(100% - 34px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #fff;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .stage {
+    padding: 2rem;
+  }
+}
