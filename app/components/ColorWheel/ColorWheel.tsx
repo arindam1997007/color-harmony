@@ -4,6 +4,7 @@ import type { Color, HarmonyKey } from "../../types";
 import { wheelPosition } from "../../lib/color-utils";
 import { Toggle } from "../UI/Toggle/Toggle";
 import styles from "./ColorWheel.module.css";
+import { cn } from "@/app/lib/cn";
 
 type Props = {
   colors: Color[];
@@ -67,12 +68,15 @@ export function ColorWheel({
             );
           })}
         </div>
-        {harmony !== "custom" && (
-          <p className={styles.hint}>
-            Faded dots are original colors; arrows point to their nearest
-            harmony match.
-          </p>
-        )}
+
+        <p
+          className={cn(styles.hint, {
+            [styles.visible]: harmony !== "custom",
+          })}
+        >
+          Faded dots are original colors; arrows point to their nearest harmony
+          match.
+        </p>
       </div>
     </>
   );

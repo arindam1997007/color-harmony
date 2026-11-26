@@ -1,0 +1,18 @@
+/**
+ * @license
+ * Satoshi Variable Font
+ * Licensed under ITF Free Font License (FFL) v2.0
+ * © 2026 Indian Type Foundry
+ * https://www.fontshare.com/fonts/satoshi
+ * 
+ * License file: /public/fonts/satoshi/LICENSE.txt
+ */
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/satoshi/Satoshi-Variable.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  font-style: normal;
+}
+

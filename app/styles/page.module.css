@@ -46,7 +46,7 @@
 
 .eyebrow {
   margin: 0 0 13px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.16em;
   color: var(--muted);
@@ -54,7 +54,6 @@
 
 .hero h1 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(45px, 6vw, 84px);
   line-height: 0.92;
   letter-spacing: -0.07em;
@@ -67,7 +66,7 @@
 }
 
 .intro {
-  max-width: 310px;
+  max-width: 312px;
   margin: 0 1.5vw 7px 0;
   font-size: 15px;
   line-height: 1.55;
@@ -80,6 +79,7 @@
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
   margin-bottom: 3em;
+  height: 1000px;
 }
 
 .errorMessage {
@@ -94,9 +94,10 @@
   justify-content: space-between;
   padding: 20px 0 24px;
   color: var(--muted);
-  font-size: 9px;
-  font-weight: bold;
-  letter-spacing: 0.12em;
+  span {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
 }
 
 @media (max-width: 760px) {

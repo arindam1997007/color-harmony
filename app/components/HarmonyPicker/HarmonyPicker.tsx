@@ -19,7 +19,7 @@ export function HarmonyPicker({
 }: Props) {
   return (
     <div className={styles.picker}>
-      <strong>Color harmonies:</strong>
+      <strong>Color harmony: </strong>
       <span>{activeHarmony.label}</span>
       <div className={styles.options} aria-label="Color harmony options">
         {HARMONIES.map((item) => (

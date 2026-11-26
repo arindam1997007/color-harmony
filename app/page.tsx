@@ -17,6 +17,7 @@ export default function Home() {
     isProcessing,
     processFile,
     handleDeleteColor,
+    recalculateColorLocations,
   } = useImagePalette();
 
   const {
@@ -58,6 +59,7 @@ export default function Home() {
           colorLocations={colorLocations}
           isProcessing={isProcessing}
           onFileSelected={processFile}
+          onImageLoad={recalculateColorLocations}
         />
         <PalettePanel
           colors={colors}

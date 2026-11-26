@@ -115,6 +115,17 @@ export function useImagePalette() {
     );
   };
 
+  const recalculateColorLocations = () => {
+    const imgElement = document.querySelector(
+      `img[src="${imageUrl}"]`
+    ) as HTMLImageElement | null;
+
+    if (imgElement && colors.length > 0) {
+      const newLocations = findColorLocations(imgElement, colors);
+      setColorLocations(newLocations);
+    }
+  };
+
   return {
     imageUrl,
     imageName,
@@ -124,5 +135,6 @@ export function useImagePalette() {
     isProcessing,
     processFile,
     handleDeleteColor,
+    recalculateColorLocations,
   };
 }

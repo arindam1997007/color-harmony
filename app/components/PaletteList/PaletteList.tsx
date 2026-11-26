@@ -8,7 +8,11 @@ type Props = {
   onDeleteColor: (color: Color) => void;
 };
 
-export function PaletteList({ colors, harmony = "custom", onDeleteColor }: Props) {
+export function PaletteList({
+  colors,
+  harmony = "custom",
+  onDeleteColor,
+}: Props) {
   const isExtracted = harmony === "custom";
 
   return (
@@ -22,7 +26,7 @@ export function PaletteList({ colors, harmony = "custom", onDeleteColor }: Props
               />
               <div>
                 <strong>
-                  {color.hex}{" "}
+                  HSL {color.h}° · {color.s}% · {color.l}%{" "}
                   {isExtracted && (
                     <span className={styles.proportion}>
                       {" "}
@@ -30,9 +34,7 @@ export function PaletteList({ colors, harmony = "custom", onDeleteColor }: Props
                     </span>
                   )}
                 </strong>
-                <span>
-                  HSL {color.h}° · {color.s}% · {color.l}%
-                </span>
+                <span>{color.hex}</span>
               </div>
 
               <button

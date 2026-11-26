@@ -1,54 +1,72 @@
 .picker {
   border-top: 1px solid var(--line);
-  padding-top: 17px;
-  margin-bottom: 20px;
-  font-size: 13px;
+  padding-top: 20px;
+  margin-bottom: 24px;
 }
+
 .picker > strong {
-  font-size: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
+
 .picker > span {
-  color: #555;
-  margin-left: 4px;
+  color: var(--ink);
 }
+
 .options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 14px;
+  gap: 10px;
+  margin-top: 16px;
 }
+
 .options button {
-  min-height: 42px;
-  padding: 7px 8px;
-  border: 1px solid transparent;
-  border-radius: 7px;
-  background: #ecebe7;
-  color: #222;
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
   cursor: pointer;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  text-align: left;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.1;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+
+  position: relative;
+
+  &.isActive {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--ink);
+    border-width: 2px;
+    box-shadow: none;
+  }
+
+  &.glyph {
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: -1px;
+    line-height: 1;
+  }
 }
+
 .options button:hover:not(:disabled) {
-  background: #dddcd5;
+  border-color: var(--ink);
+  background: var(--paper);
+
+  box-shadow: 0 4px 12px rgba(32, 33, 30, 0.08);
 }
+
 .options button:disabled {
   cursor: not-allowed;
-  opacity: 0.48;
-}
-.isActive {
-  border-color: #222 !important;
-  background: #f7f7f5 !important;
-}
-.glyph {
-  width: 20px;
-  flex: 0 0 20px;
-  text-align: center;
-  font-size: 17px;
-  font-weight: 400;
-  letter-spacing: -2px;
+  opacity: 0.4;
 }

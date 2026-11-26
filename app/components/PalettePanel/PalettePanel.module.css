@@ -10,14 +10,13 @@
 }
 .heading p {
   margin: 0 0 13px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.16em;
   color: var(--muted);
 }
 .heading h2 {
   margin: 0;
-  font-family: Georgia, serif;
   font-size: 29px;
   font-weight: 400;
   letter-spacing: -0.04em;

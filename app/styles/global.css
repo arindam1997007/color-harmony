@@ -1,29 +1,138 @@
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+*:not(dialog) {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
 :root {
   --ink: #20211e;
   --paper: #f1eee6;
   --line: #d1cec5;
   --muted: #5e5d57;
   --acid: #d5fb4b;
-}
-
-* {
-  box-sizing: border-box;
+  
+  /* Font sizes */
+  --fs-sm: 16px;
+  --fs-base: 18px;
+  --fs-md: 24px;
+  --fs-lg: 32px;
+  --fs-xl: 48px;
+  --fs-2xl: 64px;
+  --fs-3xl: 84px;
 }
 
 html {
   background: var(--paper);
+  font-size: var(--fs-sm);
 }
 
 body {
-  margin: 0;
+  /* 4. Increase line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
   background: var(--paper);
   color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Satoshi", Arial, Helvetica, sans-serif;
+  font-weight: 400;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
 }
 
 button {
-  font: inherit;
   cursor: pointer;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* Text size and weight scale for headings */
+h6 {
+  font-size: var(--fs-base);
+  font-weight: 500;
+}
+
+h5 {
+  font-size: var(--fs-md);
+  font-weight: 500;
+}
+
+h4 {
+  font-size: var(--fs-lg);
+  font-weight: 500;
+}
+
+h3 {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: var(--fs-3xl);
+  font-weight: 700;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+  isolation: isolate;
 }
 
 /* Focus visible for keyboard navigation */

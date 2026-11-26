@@ -121,6 +121,36 @@ export function findColorLocations(
     Math.floor(Math.sqrt((canvas.width * canvas.height) / 60_000))
   );
 
+  // Get the preview container dimensions
+  // The image is rendered with object-fit: contain within a flex container
+  const previewContainer = image.parentElement;
+  if (!previewContainer) return [];
+
+  const containerWidth = previewContainer.clientWidth;
+  const containerHeight = previewContainer.clientHeight;
+  const naturalAspect = image.naturalWidth / image.naturalHeight;
+  const containerAspect = containerWidth / containerHeight;
+
+  // Calculate the actual displayed image dimensions
+  let displayedWidth: number;
+  let displayedHeight: number;
+  let offsetX: number;
+  let offsetY: number;
+
+  if (naturalAspect > containerAspect) {
+    // Image is wider than container - constrained by width
+    displayedWidth = containerWidth;
+    displayedHeight = containerWidth / naturalAspect;
+    offsetX = 0;
+    offsetY = (containerHeight - displayedHeight) / 2;
+  } else {
+    // Image is taller than container - constrained by height
+    displayedHeight = containerHeight;
+    displayedWidth = containerHeight * naturalAspect;
+    offsetX = (containerWidth - displayedWidth) / 2;
+    offsetY = 0;
+  }
+
   return colors.map((color) => {
     let closest = {
       x: canvas.width / 2,
@@ -138,9 +168,15 @@ export function findColorLocations(
         if (distance < closest.distance) closest = { x, y, distance };
       }
     }
+
+    // Convert canvas coordinates to displayed image position
+    const displayX = (closest.x / canvas.width) * displayedWidth + offsetX;
+    const displayY = (closest.y / canvas.height) * displayedHeight + offsetY;
+
+    // Convert to percentages relative to the container
     return {
-      x: (closest.x / canvas.width) * 100,
-      y: (closest.y / canvas.height) * 100,
+      x: (displayX / containerWidth) * 100,
+      y: (displayY / containerHeight) * 100,
     };
   });
 }

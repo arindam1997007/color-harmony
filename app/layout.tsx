@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import packageJson from "../package.json";
+import "./styles/page.module.css";
+import "./styles/fonts.css";
 import "./styles/global.css";
 
 export const metadata: Metadata = {
   title: "Color Palette",
   description: "Extract dominant colors from any image.",
+  other: {
+    "app-version": packageJson.version,
+  },
   icons: {
     icon: [
       {
