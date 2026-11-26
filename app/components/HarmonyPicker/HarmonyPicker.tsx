@@ -2,6 +2,7 @@
 
 import { HARMONIES } from "../../lib/color-utils";
 import type { HarmonyDefinition, HarmonyKey } from "../../types";
+import { cn } from "../../lib/cn";
 import styles from "./HarmonyPicker.module.css";
 
 type Props = {
@@ -25,7 +26,7 @@ export function HarmonyPicker({
         {HARMONIES.map((item) => (
           <button
             key={item.key}
-            className={harmony === item.key ? styles.isActive : ""}
+            className={cn(harmony === item.key ? styles.isActive : undefined)}
             type="button"
             onClick={() => onHarmonyChange(item.key)}
             aria-pressed={harmony === item.key}

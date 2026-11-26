@@ -1,18 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { findColorLocations, rgbToHsl, sortColorsByProportion } from "../lib/color-utils";
+import {
+  findColorLocations,
+  rgbToHsl,
+  sortColorsByProportion,
+} from "../lib/color-utils";
 import type { Color, ColorLocation } from "../types";
 import { convertHeicToJpeg, isHeicFile } from "../lib/heic";
 import { validateImageFile } from "../lib/file-validation";
+import { useToast } from "../components/UI/Toast/ToastContext";
 
 export function useImagePalette() {
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [imageName, setImageName] = useState("");
   const [colors, setColors] = useState<Color[]>([]);
   const [colorLocations, setColorLocations] = useState<ColorLocation[]>([]);
-  const [error, setError] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
+  const { addToast } = useToast();
 
   useEffect(
     () => () => {
@@ -27,22 +32,21 @@ export function useImagePalette() {
     // Validate file before processing
     const validation = await validateImageFile(file);
     if (!validation.valid) {
-      setError(validation.error || "Invalid file.");
+      addToast(validation.error || "Invalid file.", "error");
       return;
     }
 
     const isHeic = isHeicFile(file);
 
-    setError("");
     setIsProcessing(true);
     let sourceFile = file;
     try {
       if (isHeic) sourceFile = await convertHeicToJpeg(file);
     } catch (e) {
       console.error(e);
-      setError(
-        "That HEIC/HEIF image could not be converted. Please try another file.",
-      );
+      const errorMsg =
+        "That HEIC/HEIF image could not be converted. Please try another file.";
+      addToast(errorMsg, "error");
       setIsProcessing(false);
       return;
     }
@@ -53,7 +57,7 @@ export function useImagePalette() {
       try {
         // Dynamically import only when needed
         const { getPaletteSync } = await import("colorthief");
-        
+
         const palette = getPaletteSync(image, {
           colorCount: 6,
           colorSpace: "oklch",
@@ -80,9 +84,10 @@ export function useImagePalette() {
         setColorLocations(findColorLocations(image, extractedColors));
       } catch {
         URL.revokeObjectURL(url);
-        setError(
-          "The image palette could not be extracted. Please try another file.",
-        );
+        const errorMsg =
+          "The image palette could not be extracted. Please try another file.";
+        addToast(errorMsg, "error");
+
         setIsProcessing(false);
         return;
       }
@@ -97,7 +102,9 @@ export function useImagePalette() {
     };
     image.onerror = () => {
       URL.revokeObjectURL(url);
-      setError("That image could not be read. Please try another file.");
+      const errorMsg = "That image could not be read. Please try another file.";
+      addToast(errorMsg, "error");
+
       setIsProcessing(false);
     };
     image.src = url;
@@ -117,7 +124,7 @@ export function useImagePalette() {
 
   const recalculateColorLocations = () => {
     const imgElement = document.querySelector(
-      `img[src="${imageUrl}"]`
+      `img[src="${imageUrl}"]`,
     ) as HTMLImageElement | null;
 
     if (imgElement && colors.length > 0) {
@@ -131,7 +138,6 @@ export function useImagePalette() {
     imageName,
     colors,
     colorLocations,
-    error,
     isProcessing,
     processFile,
     handleDeleteColor,

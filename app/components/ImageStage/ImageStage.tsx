@@ -2,6 +2,7 @@
 
 import { ChangeEvent, DragEvent, useEffect, useRef, useState } from "react";
 import type { Color, ColorLocation } from "../../types";
+import { cn } from "../../lib/cn";
 import styles from "./ImageStage.module.css";
 import {
   isMobileDevice,
@@ -77,7 +78,7 @@ export function ImageStage({
   return (
     <div
       ref={stageRef}
-      className={`${styles.stage} ${isDragging ? styles.isDragging : ""}`}
+      className={cn(styles.stage, isDragging ? styles.isDragging : undefined)}
       onDragEnter={(event) => {
         event.preventDefault();
         setIsDragging(true);
@@ -152,7 +153,7 @@ export function ImageStage({
               📋 Paste from clipboard
             </button>
           )}
-          <small>JPG, PNG, WebP, GIF, HEIC</small>
+          <small>JPG, PNG, WebP, GIF, TIFF, HEIC</small>
         </button>
       )}
       {isProcessing && (
@@ -167,7 +168,7 @@ export function ImageStage({
         ref={inputRef}
         className={styles.visuallyHidden}
         type="file"
-        accept="image/*,.heic,.heif,image/heic,image/heif"
+        accept="image/*,.heic,.heif,image/heic,image/heif,image/tiff"
         onChange={onChange}
       />
     </div>

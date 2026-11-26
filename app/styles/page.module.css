@@ -79,14 +79,7 @@
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
   margin-bottom: 3em;
-  height: 1000px;
-}
-
-.errorMessage {
-  align-self: center;
-  color: #ae3328;
-  font-size: 13px;
-  margin: 18px 0 0;
+  height: 1100px;
 }
 
 .footer {

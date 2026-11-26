@@ -37,7 +37,7 @@ export function ColorWheel({
                 return (
                   <span
                     key={`source-${color.hex}-${index}`}
-                    className={`${styles.dot} ${styles.sourceDot}`}
+                    className={cn(styles.dot, styles.sourceDot)}
                     style={{
                       backgroundColor: color.hex,
                       left: `${position.x}%`,
@@ -56,7 +56,7 @@ export function ColorWheel({
             return (
               <span
                 key={`${color.hex}-${index}`}
-                className={`${styles.dot} ${styles.harmonyDot}`}
+                className={cn(styles.dot, styles.harmonyDot)}
                 style={{
                   backgroundColor: markerColor,
                   left: `${position.x}%`,

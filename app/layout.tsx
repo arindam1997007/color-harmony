@@ -3,6 +3,7 @@ import packageJson from "../package.json";
 import "./styles/page.module.css";
 import "./styles/fonts.css";
 import "./styles/global.css";
+import { ToastProvider } from "./components/UI/Toast/ToastContext";
 
 export const metadata: Metadata = {
   title: "Color Palette",
@@ -55,7 +56,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <ToastProvider>
+          {children}
+        </ToastProvider>
+      </body>
     </html>
   );
 }

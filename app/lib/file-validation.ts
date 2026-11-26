@@ -4,7 +4,7 @@
  * - File size limits
  */
 
-const FILE_SIZE_LIMIT = 30 * 1024 * 1024; // 30 MB
+const FILE_SIZE_LIMIT = 50 * 1024 * 1024; // 50 MB
 
 // Allowed MIME types for image files
 const ALLOWED_MIME_TYPES = [
@@ -12,9 +12,20 @@ const ALLOWED_MIME_TYPES = [
   "image/png",
   "image/gif",
   "image/webp",
+  "image/tiff",
   "image/heic",
   "image/heif",
 ];
+
+// Common RAW image extensions by camera manufacturer
+const RAW_EXTENSIONS = /\.(arw|cr2|cr3|nef|nrw|raf|rw2|dng|orf|pef|rwl|srw|x3f)$/i;
+
+/**
+ * Check if file is a RAW image format
+ */
+function isRawFile(file: File): boolean {
+  return RAW_EXTENSIONS.test(file.name);
+}
 
 /**
  * Validate file size
@@ -42,9 +53,7 @@ export async function validateFileMagicBytes(file: File): Promise<{
 }> {
   try {
     // Dynamically import only when needed to avoid slowing down initial load
-    const fileTypeFromBuffer = (
-      await import("magic-bytes.js")
-    ).default;
+    const fileTypeFromBuffer = (await import("magic-bytes.js")).default;
 
     // Read first 4096 bytes for magic byte detection
     const buffer = await file.slice(0, 4096).arrayBuffer();
@@ -56,20 +65,21 @@ export async function validateFileMagicBytes(file: File): Promise<{
     if (!fileTypes || fileTypes.length === 0) {
       return {
         valid: false,
-        error: "File type could not be determined. Please upload a valid image.",
+        error:
+          "File type could not be determined. Please upload a valid image.",
       };
     }
 
     // Check if any detected MIME type is allowed
     const isAllowed = fileTypes.some((ft: any) =>
-      ALLOWED_MIME_TYPES.includes(ft.mime)
+      ALLOWED_MIME_TYPES.includes(ft.mime),
     );
 
     if (!isAllowed) {
       const detectedTypes = fileTypes.map((ft: any) => ft.mime).join(", ");
       return {
         valid: false,
-        error: `File type "${detectedTypes}" is not supported. Please upload a JPG, PNG, GIF, WebP, or HEIC image.`,
+        error: `File type "${detectedTypes}" is not supported. Please upload a JPG, PNG, GIF, WebP, TIFF, or HEIC image.`,
       };
     }
 
@@ -89,7 +99,16 @@ export async function validateImageFile(file: File): Promise<{
   valid: boolean;
   error?: string;
 }> {
-  // Check file size first (faster)
+  // Check for RAW formats first
+  if (isRawFile(file)) {
+    return {
+      valid: false,
+      error:
+        "RAW formats (ARW, CR2, CR3, NEF, etc.) are not supported. Please convert to JPG, PNG, or TIFF first.",
+    };
+  }
+
+  // Check file size (faster than magic byte validation)
   const sizeValidation = validateFileSize(file);
   if (!sizeValidation.valid) {
     return sizeValidation;
@@ -103,7 +122,7 @@ export async function validateImageFile(file: File): Promise<{
   if (!isStandardImage && !isHeic && !isHeicByExtension) {
     return {
       valid: false,
-      error: "Please choose an image file (JPG, PNG, WebP, GIF, or HEIC).",
+      error: "Please choose an image file (JPG, PNG, WebP, GIF, TIFF, or HEIC).",
     };
   }
 

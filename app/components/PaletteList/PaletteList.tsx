@@ -1,4 +1,5 @@
 import type { Color, HarmonyKey } from "../../types";
+import { cn } from "../../lib/cn";
 import { DeleteIcon } from "../../icons/delete";
 import styles from "./PaletteList.module.css";
 
@@ -48,7 +49,7 @@ export function PaletteList({
             </div>
           ))
         : [1, 2, 3, 4, 5].map((index) => (
-            <div className={`${styles.row} ${styles.placeholder}`} key={index}>
+            <div className={cn(styles.row, styles.placeholder)} key={index}>
               <span className={styles.swatch} />
               <div>
                 <strong>—</strong>

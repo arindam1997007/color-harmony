@@ -13,7 +13,6 @@ export default function Home() {
     imageName,
     colors,
     colorLocations,
-    error,
     isProcessing,
     processFile,
     handleDeleteColor,
@@ -72,11 +71,6 @@ export default function Home() {
           onDeleteColor={handleDeleteColor}
         />
       </section>
-      {error && (
-        <p className={styles.errorMessage} role="alert">
-          {error}
-        </p>
-      )}
       <footer className={styles.footer}>
         <span>LOCAL IMAGE ANALYSIS</span>
         <span>YOUR IMAGE STAYS IN YOUR BROWSER</span>
