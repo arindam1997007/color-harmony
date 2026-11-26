@@ -127,4 +127,9 @@
     font-size: 8px;
     gap: 18px;
   }
+
+  .brandImage {
+    width: 48px;
+    height: 48px;
+  }
 }
