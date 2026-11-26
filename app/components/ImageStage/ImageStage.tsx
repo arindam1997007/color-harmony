@@ -34,7 +34,6 @@ export function ImageStage({
   const stageRef = useRef<HTMLDivElement>(null);
 
   const [isDragging, setIsDragging] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
 
   const onDrop = (event: DragEvent<HTMLDivElement>) => {
     event.preventDefault();
@@ -68,11 +67,6 @@ export function ImageStage({
 
     stage.addEventListener("paste", onPaste);
     return () => stage.removeEventListener("paste", onPaste);
-  }, []);
-
-  useEffect(() => {
-    // Detect mobile devices for clipboard API button
-    setIsMobile(isMobileDevice());
   }, []);
 
   return (
@@ -125,36 +119,30 @@ export function ImageStage({
           <p className={styles.caption}>{imageName}</p>
         </>
       ) : (
-        <button
-          className={styles.uploadPanel}
-          onClick={() => inputRef.current?.click()}
-        >
-          <span className={styles.uploadIcon}>↑</span>
-          <strong>Drop an image here</strong>
-          <span>or paste · or browse your files</span>
-          {isMobile && (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                onPasteFromClipboard();
-              }}
-              style={{
-                marginTop: "12px",
-                padding: "8px 16px",
-                backgroundColor: "rgba(0, 0, 0, 0.1)",
-                border: "none",
-                borderRadius: "4px",
-                cursor: "pointer",
-                fontSize: "14px",
-              }}
-            >
-              📋 Paste from clipboard
-            </button>
-          )}
-          <small>JPG, PNG, WebP, GIF, TIFF, HEIC</small>
-        </button>
+        <div className={styles.uploadPanel} role="button" tabIndex={0}>
+          <button
+            type="button"
+            onClick={() => inputRef.current?.click()}
+            className={styles.uploadPanelButton}
+          >
+            <span className={styles.uploadIcon}>↑</span>
+            <strong>Drop an image here</strong>
+            <span>or paste · or browse your files</span>
+            <small>JPG, PNG, WebP, GIF, TIFF, HEIC</small>
+          </button>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onPasteFromClipboard();
+            }}
+            className={styles.pasteButton}
+          >
+            📋 Paste from clipboard
+          </button>
+        </div>
       )}
       {isProcessing && (
         <div className={styles.loadingOverlay} role="status" aria-live="polite">

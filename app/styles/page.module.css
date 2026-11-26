@@ -22,6 +22,11 @@
   font-weight: 800;
   letter-spacing: 0.16em;
   text-decoration: none;
+
+  .brandImage {
+    width: 128px;
+    height: 128px;
+  }
 }
 
 .brand span {
@@ -106,6 +111,12 @@
     display: none;
   }
 
+  .brand {
+    .brandImage {
+      width: 48px;
+      height: 48px;
+    }
+  }
   .hero {
     padding: 54px 0 40px;
     display: block;
@@ -121,15 +132,11 @@
 
   .workspace {
     grid-template-columns: 1fr;
+    height: auto;
   }
 
   .footer {
     font-size: 8px;
     gap: 18px;
-  }
-
-  .brandImage {
-    width: 48px;
-    height: 48px;
   }
 }

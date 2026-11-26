@@ -32,11 +32,12 @@ export default function Home() {
     <main className={styles.appShell}>
       <header className={styles.topbar}>
         <a className={styles.brand} href="#top" aria-label="Chroma home">
-          <Image 
-            src="/logo.png" 
-            alt="" 
-            width={128} 
+          <Image
+            src="/logo.png"
+            alt=""
+            width={128}
             height={128}
+            sizes="(max-width: 768px) 48px, 128px"
             className={styles.brandImage}
           />
         </a>
